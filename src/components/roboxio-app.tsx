@@ -55,6 +55,7 @@ export function RoboxioApp() {
   const [reportTarget, setReportTarget] = useState("");
   const [reportReason, setReportReason] = useState("Unwanted message");
   const [shopTab, setShopTab] = useState<"items" | "bundles" | "wheels" | "boxes">("bundles");
+  const [avatarTab, setAvatarTab] = useState<(typeof AVATAR_TABS)[number]>("All");
   const [picked, setPicked] = useState<Experience | null>(null);
   const [portal, setPortal] = useState<{ url: string; title: string } | null>(null);
   const portalLoads = useRef(0);
@@ -953,11 +954,13 @@ function AvatarView({
   tab,
   onTab,
   onChange,
+  onExit,
 }: {
   avatar: AvatarConfig;
   tab: (typeof AVATAR_TABS)[number];
   onTab: (tab: (typeof AVATAR_TABS)[number]) => void;
   onChange: (patch: Partial<AvatarConfig>) => void;
+  onExit: () => void;
 }) {
   const show = (name: string) => tab === "All" || tab === name;
   return (
@@ -966,7 +969,13 @@ function AvatarView({
         <AvatarStage avatar={avatar} className="h-full w-full" />
       </div>
       <div className="rounded-card border border-border bg-surface p-4">
-        <h1 className="text-xl font-extrabold">Avatar</h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="text-xl font-extrabold">Character maker</h1>
+          <button type="button" className="rounded-full bg-bg px-4 py-2 text-sm font-extrabold" onClick={() => onExit()}>
+            Exit
+          </button>
+        </div>
+        <p className="text-sm text-muted">This is Vexora. Change your look, then go back home.</p>
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {AVATAR_TABS.map((name) => (
             <button
