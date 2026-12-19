@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Roboxio",
+      "hasCanvas": false,
+      "bodyTextLen": 7,
+      "bodyTextHash": "590dc21bf38d3a4daa42ca7e22376c04328b32fbf748ba819396b1a51bff6c70",
+      "bodyTextPrefix": "Roboxio",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Roboxio",
+      "hasCanvas": false,
+      "bodyTextLen": 7,
+      "bodyTextHash": "590dc21bf38d3a4daa42ca7e22376c04328b32fbf748ba819396b1a51bff6c70",
+      "bodyTextPrefix": "Roboxio",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "mobile: body text collapsed (145 -> 7 chars)"
+  ]
+}

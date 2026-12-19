@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Roboxio – Explore, Play, Create</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="logo-3d">Roboxio</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p>Loading your world...</p>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content auth-box">
+      <h2 id="auth-title">Welcome to Roboxio</h2>
+      <p class="subtitle">Create. Play. Explore.</p>
+      
+      <div id="login-form">
+        <input type="text" id="login-username" placeholder="Username" maxlength="20" />
+        <input type="password" id="login-password" placeholder="Password" />
+        <button class="btn primary" onclick="login()">Log In</button>
+        <p class="switch-auth">New here? <a href="#" onclick="showRegister()">Create Account</a></p>
+      </div>
+
+      <div id="register-form" class="hidden">
+        <input type="text" id="reg-username" placeholder="Choose Username" maxlength="20" />
+        <input type="password" id="reg-password" placeholder="Password" />
+        <input type="password" id="reg-password2" placeholder="Confirm Password" />
+        <button class="btn primary" onclick="register()">Create Account</button>
+        <p class="switch-auth">Already have an account? <a href="#" onclick="showLogin()">Log In</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="hidden">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo" onclick="showPage('home')">R</div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-btn active" data-page="home" onclick="showPage('home')" title="Home">🏠</button>
+        <button class="sidebar-btn" data-page="games" onclick="showPage('games')" title="Games">🎮</button>
+        <button class="sidebar-btn" data-page="avatar" onclick="showPage('avatar')" title="Avatar">👤</button>
+        <button class="sidebar-btn" data-page="shop" onclick="showPage('shop')" title="Shop">🛍️</button>
+        <button class="sidebar-btn" data-page="friends" onclick="showPage('friends')" title="Friends">👥</button>
+        <button class="sidebar-btn" data-page="profile" onclick="showPage('profile')" title="Profile">⚙️</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Top Navigation -->
+      <header class="top-nav">
+        <div class="nav-left">
+          <div class="logo-text" onclick="showPage('home')">Roboxio</div>
+        </div>
+        <div class="search-box">
+          <input type="text" placeholder="Search" />
+        </div>
+        <div class="nav-right">
+          <div class="gems-display" onclick="showPage('shop')">
+            <span class="gem-icon">💎</span>
+            <span id="gems-count">0</span>
+          </div>
+          <button class="notif-btn">🔔<span class="badge">3</span></button>
+          <div class="profile-btn" onclick="showPage('profile')">
+            <div id="nav-avatar-preview" class="mini-avatar"></div>
+            <span id="nav-username">Player</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Pages Container -->
+      <main id="pages">
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page active">
+          <!-- Friends Row -->
+          <div class="section-header">
+            <h2>Friends <span style="color:var(--text-muted);font-weight:600;font-size:0.95rem" id="friends-count-label">(0)</span></h2>
+            <span class="see-all" onclick="showPage('friends')">See All ›</span>
+          </div>
+          <div class="friends-row" id="home-friends-row">
+            <div class="friend-circle" onclick="showPage('friends')">
+              <div class="friend-avatar-circle add">+</div>
+              <span class="friend-name">Connect</span>
+            </div>
+          </div>
+
+          <!-- Daily Reward -->
+          <div class="daily-banner" id="daily-reward">
+            <div>
+              <h3>🎁 Daily Login Bonus</h3>
+              <p>Come back every day to earn free Gems!</p>
+            </div>
+            <button class="btn primary" id="claim-daily-btn" onclick="claimDailyReward()">Claim 50 💎</button>
+          </div>
+
+          <!-- For You -->
+          <div class="section-header">
+            <h2>For You</h2>
+            <span class="see-all" onclick="showPage('games')">See All ›</span>
+          </div>
+          <div class="game-grid" id="featured-games"></div>
+
+          <!-- Continue -->
+          <div class="section-header">
+            <h2>Continue</h2>
+          </div>
+          <div class="game-grid" id="continue-games"></div>
+        </section>
+
+        <!-- GAMES PAGE -->
+        <section id="page-games" class="page">
+          <div class="page-header">
+            <h1>Experiences</h1>
+          </div>
+          <div class="category-filters">
+            <button class="filter-btn active" data-cat="all">All</button>
+            <button class="filter-btn" data-cat="obby">Obby</button>
+            <button class="filter-btn" data-cat="adventure">Adventure</button>
+            <button class="filter-btn" data-cat="roleplay">Roleplay</button>
+            <button class="filter-btn" data-cat="horror">Horror</button>
+            <button class="filter-btn" data-cat="simulator">Simulator</button>
+            <button class="filter-btn" data-cat="survival">Survival</button>
+          </div>
+          <div class="game-grid" id="games-list"></div>
+        </section>
+
+        <!-- AVATAR PAGE -->
+        <section id="page-avatar" class="page">
+          <div class="avatar-editor">
+            <div class="avatar-preview-panel">
+              <div id="avatar-3d-container"></div>
+              <div class="avatar-controls">
+                <button class="btn small secondary" onclick="rotateAvatar(-0.3)">⟲</button>
+                <button class="btn small secondary" onclick="rotateAvatar(0.3)">⟳</button>
+              </div>
+            </div>
+            <div class="avatar-customizer">
+              <h2>Customize Your Avatar</h2>
+              
+              <div class="custom-section">
+                <h3>Skin Tone</h3>
+                <div class="color-grid" id="skin-colors"></div>
+              </div>
+
+              <div class="custom-section">
+                <h3>Hair</h3>
+                <div class="option-grid" id="hair-options"></div>
+              </div>
+
+              <div class="custom-section">
+                <h3>Face</h3>
+                <div class="option-grid" id="face-options"></div>
+              </div>
+
+              <div class="custom-section">
+                <h3>Shirt</h3>
+                <div class="option-grid" id="shirt-options"></div>
+              </div>
+
+              <div class="custom-section">
+                <h3>Pants</h3>
+                <div class="option-grid" id="pants-options"></div>
+              </div>
+
+              <div class="custom-section">
+                <h3>Accessories</h3>
+                <div class="option-grid" id="accessory-options"></div>
+              </div>
+
+              <button class="btn primary full" onclick="saveAvatar()">Save Avatar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHOP PAGE -->
+        <section id="page-shop" class="page">
+          <div class="page-header">
+            <h1>Avatar Shop</h1>
+            <div class="gems-big">
+              <span class="gem-icon">💎</span>
+              <span id="shop-gems">0</span> Gems
+            </div>
+          </div>
+          <div class="shop-categories">
+            <button class="filter-btn active" data-shop="all">All</button>
+            <button class="filter-btn" data-shop="hats">Hats</button>
+            <button class="filter-btn" data-shop="shirts">Shirts</button>
+            <button class="filter-btn" data-shop="pants">Pants</button>
+            <button class="filter-btn" data-shop="faces">Faces</button>
+            <button class="filter-btn" data-shop="accessories">Accessories</button>
+          </div>
+          <div class="shop-grid" id="shop-items"></div>
+        </section>
+
+        <!-- FRIENDS PAGE -->
+        <section id="page-friends" class="page">
+          <div class="page-header">
+            <h1>Friends</h1>
+          </div>
+          <div class="friends-layout">
+            <div class="friends-list-panel">
+              <h3>Your Friends</h3>
+              <div id="friends-list" class="friends-list">
+                <p class="empty-state">No friends yet. Add some players!</p>
+              </div>
+              <div class="add-friend-box">
+                <input type="text" id="add-friend-input" placeholder="Enter username..." />
+                <button class="btn primary" onclick="addFriend()">Add</button>
+              </div>
+            </div>
+            <div class="messages-panel">
+              <h3>Private Messages</h3>
+              <p class="info-text">You can only message approved friends. No public chat inside games.</p>
+              <div id="messages-area" class="messages-area">
+                <p class="empty-state">Select a friend to message</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE PAGE -->
+        <section id="page-profile" class="page">
+          <div class="profile-card">
+            <div class="profile-avatar-large" id="profile-3d"></div>
+            <div class="profile-info">
+              <h1 id="profile-username">Player</h1>
+              <div class="profile-stats">
+                <div class="stat">
+                  <span class="stat-value" id="profile-gems">0</span>
+                  <span class="stat-label">Gems</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value" id="profile-friends">0</span>
+                  <span class="stat-label">Friends</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value" id="profile-joined">Today</span>
+                  <span class="stat-label">Joined</span>
+                </div>
+              </div>
+              <button class="btn secondary" onclick="showPage('avatar')">Edit Avatar</button>
+              <button class="btn danger" onclick="logout()">Log Out</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- GAME PLAY AREA -->
+        <section id="page-play" class="page">
+          <div id="game-container">
+            <div id="game-ui">
+              <button class="btn small secondary" onclick="exitGame()">← Exit</button>
+              <div class="game-stats">
+                <span id="game-score">Score: 0</span>
+                <span id="game-gems-earned">+0 💎</span>
+              </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

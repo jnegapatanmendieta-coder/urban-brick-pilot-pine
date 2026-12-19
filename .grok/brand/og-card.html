@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Lib";
+    src: url("file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf");
+    font-weight: 700;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #F2F4F7;
+    font-family: "Lib", "Liberation Sans", sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    background:
+      radial-gradient(ellipse 720px 420px at 50% 46%, rgba(0,162,255,0.16), rgba(0,162,255,0) 70%),
+      #F2F4F7;
+  }
+  .lockup {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 5;
+  }
+  .word {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    font-size: 128px;
+    letter-spacing: 0.045em;
+    line-height: 0.9;
+    padding: 0 8px 14px;
+  }
+  .word .ex {
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    color: #0077C2;
+    letter-spacing: 0.045em;
+  }
+  .word .face {
+    position: relative;
+    color: #00A2FF;
+    letter-spacing: 0.045em;
+    -webkit-text-stroke: 10px #FFFFFF;
+    paint-order: stroke fill;
+  }
+  .tag {
+    margin-top: 6px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.38em;
+    color: #1A1A1A;
+    padding-left: 0.38em;
+  }
+  .card {
+    position: absolute;
+    width: 196px;
+    height: 132px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 14px 30px rgba(26,26,26,0.10), 0 1px 0 rgba(255,255,255,0.8) inset;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .card svg { display: block; width: 100%; height: 100%; }
+  .c1 { left: 48px; top: 42px; transform: rotate(-8deg); }
+  .c2 { right: 52px; top: 56px; transform: rotate(7deg); }
+  .c3 { right: 78px; bottom: 48px; transform: rotate(-4deg); }
+  .avatar {
+    position: absolute;
+    left: 64px;
+    bottom: 28px;
+    width: 168px;
+    height: 230px;
+    z-index: 4;
+    filter: drop-shadow(0 16px 12px rgba(26,26,26,0.12));
+  }
+  .blocks {
+    position: absolute;
+    left: 36px;
+    bottom: 18px;
+    width: 280px;
+    height: 150px;
+    z-index: 3;
+  }
+  .blocks-r {
+    position: absolute;
+    right: 24px;
+    top: 210px;
+    width: 220px;
+    height: 120px;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card c1">
+    <svg viewBox="0 0 196 132" xmlns="http://www.w3.org/2000/svg">
+      <rect width="196" height="132" fill="#E8F6FF"/>
+      <circle cx="156" cy="32" r="14" fill="#FFD15C"/>
+      <ellipse cx="48" cy="36" rx="18" ry="10" fill="#FFFFFF"/>
+      <ellipse cx="64" cy="34" rx="14" ry="9" fill="#FFFFFF"/>
+      <polygon points="28,78 52,64 76,78 52,92" fill="#7DDE8A"/>
+      <polygon points="28,78 52,92 52,112 28,98" fill="#3CB85A"/>
+      <polygon points="52,92 76,78 76,98 52,112" fill="#2E9A48"/>
+      <polygon points="86,70 116,52 146,70 116,88" fill="#7FD4FF"/>
+      <polygon points="86,70 116,88 116,112 86,94" fill="#00A2FF"/>
+      <polygon points="116,88 146,70 146,94 116,112" fill="#0086D1"/>
+      <polygon points="108,86 124,76 140,86 124,96" fill="#7DDE8A"/>
+      <polygon points="108,86 124,96 124,112 108,102" fill="#3CB85A"/>
+      <polygon points="124,96 140,86 140,102 124,112" fill="#2E9A48"/>
+    </svg>
+  </div>
+
+  <div class="card c2">
+    <svg viewBox="0 0 196 132" xmlns="http://www.w3.org/2000/svg">
+      <rect width="196" height="132" fill="#F4F7FB"/>
+      <polygon points="40,96 70,78 100,96 70,114" fill="#FFFFFF"/>
+      <polygon points="40,96 70,114 70,124 40,106" fill="#D5DCE6"/>
+      <polygon points="70,114 100,96 100,106 70,124" fill="#C3CCD8"/>
+      <polygon points="78,78 98,66 118,78 98,90" fill="#00A2FF"/>
+      <polygon points="78,78 98,90 98,118 78,106" fill="#0086D1"/>
+      <polygon points="98,90 118,78 118,106 98,118" fill="#006EAE"/>
+      <polygon points="118,84 138,72 158,84 138,96" fill="#00A2FF"/>
+      <polygon points="118,84 138,96 138,118 118,106" fill="#0086D1"/>
+      <polygon points="138,96 158,84 158,106 138,118" fill="#006EAE"/>
+      <polygon points="92,66 98,56 104,66" fill="#FF5A7A"/>
+      <rect x="96" y="50" width="4" height="10" fill="#1A1A1A"/>
+    </svg>
+  </div>
+
+  <div class="card c3">
+    <svg viewBox="0 0 196 132" xmlns="http://www.w3.org/2000/svg">
+      <rect width="196" height="132" fill="#EEF8E8"/>
+      <ellipse cx="98" cy="78" rx="70" ry="28" fill="#C8C8C8"/>
+      <ellipse cx="98" cy="78" rx="42" ry="14" fill="#7DDE8A"/>
+      <polygon points="46,70 62,60 78,70 62,80" fill="#FF5A4A"/>
+      <polygon points="46,70 62,80 62,92 46,82" fill="#E23B32"/>
+      <polygon points="62,80 78,70 78,82 62,92" fill="#C42E28"/>
+      <polygon points="124,86 140,76 156,86 140,96" fill="#00A2FF"/>
+      <polygon points="124,86 140,96 140,108 124,98" fill="#0086D1"/>
+      <polygon points="140,96 156,86 156,98 140,108" fill="#006EAE"/>
+      <rect x="20" y="22" width="28" height="6" rx="3" fill="#FFFFFF"/>
+      <rect x="148" y="30" width="22" height="5" rx="2.5" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <svg class="blocks" viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="70,78 110,58 150,78 110,98" fill="#B7F0C4"/>
+    <polygon points="70,78 110,98 110,122 70,102" fill="#3CB85A"/>
+    <polygon points="110,98 150,78 150,102 110,122" fill="#2E9A48"/>
+    <polygon points="110,58 150,38 190,58 150,78" fill="#D8F8E0"/>
+    <polygon points="150,78 190,58 190,82 150,102" fill="#2E9A48"/>
+    <polygon points="20,108 60,88 100,108 60,128" fill="#7FD4FF"/>
+    <polygon points="20,108 60,128 60,146 20,126" fill="#00A2FF"/>
+    <polygon points="60,128 100,108 100,126 60,146" fill="#0086D1"/>
+  </svg>
+
+  <svg class="blocks-r" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="40,40 80,20 120,40 80,60" fill="#7FD4FF"/>
+    <polygon points="40,40 80,60 80,96 40,76" fill="#00A2FF"/>
+    <polygon points="80,60 120,40 120,76 80,96" fill="#0086D1"/>
+    <polygon points="100,62 132,46 164,62 132,78" fill="#FFD15C"/>
+    <polygon points="100,62 132,78 132,104 100,88" fill="#F0B429"/>
+    <polygon points="132,78 164,62 164,88 132,104" fill="#D99A12"/>
+  </svg>
+
+  <svg class="avatar" viewBox="0 0 168 230" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="84" cy="214" rx="46" ry="10" fill="#1A1A1A" opacity="0.12"/>
+    <rect x="52" y="158" width="22" height="46" rx="6" fill="#1A1A1A"/>
+    <rect x="94" y="158" width="22" height="46" rx="6" fill="#1A1A1A"/>
+    <rect x="14" y="104" width="24" height="52" rx="10" fill="#00A2FF"/>
+    <rect x="130" y="104" width="24" height="52" rx="10" fill="#00A2FF"/>
+    <rect x="14" y="146" width="24" height="18" rx="8" fill="#FFFFFF"/>
+    <rect x="130" y="146" width="24" height="18" rx="8" fill="#FFFFFF"/>
+    <rect x="44" y="96" width="80" height="70" rx="14" fill="#00A2FF"/>
+    <rect x="28" y="16" width="112" height="88" rx="18" fill="#FFFFFF"/>
+    <rect x="52" y="46" width="16" height="18" rx="4" fill="#1A1A1A"/>
+    <rect x="100" y="46" width="16" height="18" rx="4" fill="#1A1A1A"/>
+    <rect x="60" y="74" width="48" height="12" rx="6" fill="#00A2FF"/>
+  </svg>
+
+  <div class="lockup">
+    <div class="word">
+      <span class="ex">ROBOXIO</span>
+      <span class="face">ROBOXIO</span>
+    </div>
+    <div class="tag">PLAY TOGETHER</div>
+  </div>
+</div>
+</body>
+</html>

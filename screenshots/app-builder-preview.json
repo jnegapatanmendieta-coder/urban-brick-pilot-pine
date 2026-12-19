@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Roboxio",
+      "hasCanvas": false,
+      "bodyTextLen": 7,
+      "bodyTextHash": "590dc21bf38d3a4daa42ca7e22376c04328b32fbf748ba819396b1a51bff6c70",
+      "bodyTextPrefix": "Roboxio",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Roboxio",
+      "hasCanvas": false,
+      "bodyTextLen": 145,
+      "bodyTextHash": "347359e202be27a3fde0fa00315b88f1d0bc088e6525d44ef68bae5fe5c345ac",
+      "bodyTextPrefix": "Roboxio A website for games, avatars, and private friend chat. A",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
